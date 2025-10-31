@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<header class="flex justify-between items-center p-5 bg-gray-100 relative">
+  <!-- Logo / Name -->
+  <h1 class="text-xl font-semibold">Yusuf Abdulsobur Olayiwola</h1>
+
+  <!-- Hamburger Button (Visible on Mobile) -->
+  <button id="menu-btn" class="md:hidden flex flex-col justify-between w-6 h-5 focus:outline-none">
+    <span class="block w-full h-[2px] bg-gray-800"></span>
+    <span class="block w-full h-[2px] bg-gray-800"></span>
+    <span class="block w-full h-[2px] bg-gray-800"></span>
+  </button>
+
+  <!-- Navigation Links -->
+  <nav id="menu" class="absolute md:static top-full left-0 w-full md:w-auto bg-gray-100 md:bg-transparent md:flex hidden flex-col md:flex-row items-center gap-6 md:gap-8 p-5 md:p-0 shadow-md md:shadow-none z-50">
+    <ul class="flex flex-col md:flex-row gap-6 text-center md:text-left">
+      <li><a href="#about" class="hover:text-blue-600 transition">About Me</a></li>
+      <li><a href="#strengths" class="hover:text-blue-600 transition">Core Strengths</a></li>
+      <li><a href="#projects" class="hover:text-blue-600 transition">Projects</a></li>
+      <li><a href="#contact" class="hover:text-blue-600 transition">Contact</a></li>
+    </ul>
+    <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="mt-4 md:mt-0 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+      Resume
+    </button>
+  </nav>
+</header>
+<main>
+
+    <!-- hero section -->
+    <section class="flex flex-col md:flex-row items-center justify-center min-h-screen px-6 md:px-16 gap-10 bg-white">
+  <!-- Text content -->
+  <div class="md:w-1/2 text-center md:text-left">
+    <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-800">
+      Welcome to My Portfolio
+    </h2>
+    <p class="mb-8 text-gray-600 text-base md:text-lg leading-relaxed">
+      Hi! I'm Yusuf Abdulsobur Olayiwola, a passionate developer specializing in 
+      building web applications. Explore my projects and feel free to reach out!
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+      <button class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+        View My Work
+      </button>
+      <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+        Download Resume
+      </button>
+    </div>
+  </div>
+
+  <!-- Image -->
+  <div class="md:w-1/2 flex justify-center">
+    <img src="./assets/profile-avatar.png" alt="Hero Image" class="w-64 md:w-80 h-auto rounded-lg shadow-lg">
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="flex flex-col items-center justify-center min-h-screen px-6 md:px-16 bg-gray-50 text-center">
+  <div class="max-w-3xl">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+      About Me
+    </h2>
+    <p class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+     I am a Product Manager passionate about creating user-centered digital solutions that deliver both functional excellence and strategic value. With a strong foundation in user research, design thinking, and data-informed decision-making,
+      I help bridge the gap between business objectives and customer needs. My approach emphasizes collaboration, clarity, and continuous improvement, ensuring every product iteration aligns with both user expectations and organizational goals. </p>
+    <button class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+      Learn More
+    </button>
+  </div>
+</section>
+
+
+ 
+
+<!-- Core Strengths Section -->
+<section id="strengths" class="min-h-[60vh] px-6 md:px-16 py-20 bg-white text-center">
+  <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-10">Core Strengths</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+    <!-- Strength 1 -->
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
+      <h3 class="text-xl font-semibold mb-3 text-gray-800">User-Centered Product Development</h3>
+      <p class="text-gray-600 text-base leading-relaxed">
+      Skilled in understanding user behavior and translating insights into intuitive product experiences.       </p>
+    </div>
+
+    <!-- Strength 2 -->
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
+      <h3 class="text-xl font-semibold mb-3 text-gray-800">Strategic Planning and Execution</h3>
+      <p class="text-gray-600 text-base leading-relaxed">
+      Adept at defining clear product goals, prioritizing features, and managing delivery timelines.      </p>
+    </div>
+
+    <!-- Strength 3 -->
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
+      <h3 class="text-xl font-semibold mb-3 text-white-800">Cross-Functional Collaboration</h3>
+      <p class="text-gray-600 text-base leading-relaxed">
+      Experienced in coordinating efforts across design, development, and marketing teams to achieve aligned outcomes.      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Projects Section -->
+<section id="projects" class="min-h-screen px-6 md:px-16 py-20 bg-white">
+  <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+    My Projects
+  </h2>
+
+  <div class="flex flex-col gap-16">
+    
+    <!-- Project 1: User Flow -->
+    <div class="flex flex-col md:flex-row items-center gap-10">
+      <!-- Image -->
+      <div class="md:w-1/2 flex justify-center">
+        <img src="./assets/user-flow.png" 
+             alt="User Flow Project" 
+             class="w-full md:w-4/5 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+      </div>
+
+      <!-- Text -->
+      <div class="md:w-1/2 text-center md:text-left">
+        <h3 class="text-2xl font-semibold mb-3 text-gray-800">
+          User Flow Design — E-commerce Checkout
+        </h3>
+        <p class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+          This project demonstrates a seamless user flow for an e-commerce checkout process, 
+          focusing on usability and minimal friction. I mapped out each interaction step to ensure 
+          clarity and reduce drop-offs, combining intuitive design with data-backed decisions.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="https://miro.com/app/board/uXjVJ40zrmE=/?share_link_id=978167317654"
+             class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+            View Flow
+          </a>
+          <a href="#"
+             class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition">
+            Case Study
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Website & Mobile App -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-10">
+  <!-- Image Carousel -->
+  <div class="relative w-full md:w-1/2 flex justify-center">
+    <div class="relative w-[80%] overflow-hidden  p-2 group">
+      
+      <!-- Carousel Wrapper -->
+      <div id="carousel" class="flex transition-transform duration-700 ease-in-out w-full">
+        <div class="flex justify-center items-center w-full flex-shrink-0">
+          <img src="./assets/Onboarding.png" alt="Mobile App Project"
+               class="w-[180px] h-auto object-contain mx-auto rounded-md">
+        </div>
+        <div class="flex justify-center items-center w-full flex-shrink-0">
+          <img src="./assets/Splash screen.png" alt="Dashboard Project"
+               class="w-[180px] h-auto object-contain mx-auto rounded-md">
+        </div>
+        <div class="flex justify-center items-center w-full flex-shrink-0">
+          <img src="./assets/Breakfast.png" alt="Mobile App Project"
+               class="w-[180px] h-auto object-contain mx-auto rounded-md">
+        </div>
+        <div class="flex justify-center items-center w-full flex-shrink-0">
+          <img src="./assets/Homepage.png" alt="Dashboard Project"
+               class="w-[180px] h-auto object-contain mx-auto rounded-md">
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="prev"
+        class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 text-blue-800 px-2 py-1 rounded-full hover:bg-white shadow transition-opacity opacity-0 group-hover:opacity-100">
+        ‹
+      </button>
+      <button id="next"
+        class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/70 text-blue-800 px-2 py-1 rounded-full hover:bg-white shadow transition-opacity opacity-0 group-hover:opacity-100">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- Text -->
+  <div class="md:w-1/2 text-center md:text-left">
+    <h3 class="text-2xl font-semibold mb-3 text-gray-800">
+      Recipe Sharing Platform (Web & Mobile) - Product Manager
+    </h3>
+    <p class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+      Led a cross-functional team in developing a recipe-sharing web app and informational website.
+       Oversaw ideation, user research, product design, and prioritization, ensuring the final product
+       was user-friendly and visually appealing.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+      <a href="https://recipehub.kode.camp/"
+         class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+        View Live
+      </a>
+      <a href="#"
+         class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition">
+        View Details
+      </a>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+
+
+<!-- Contact Section -->
+<section id="contact" class="flex flex-col items-center justify-center min-h-[60vh] px-6 md:px-16 py-20 bg-gray-50 text-center">
+  <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Get In Touch</h2>
+  <p class="text-gray-600 text-base md:text-lg mb-10 max-w-xl">
+    I’d love to connect! Feel free to reach out for collaborations, opportunities, or just to say hi.
+  </p>
+
+  <div class="flex gap-8 text-3xl text-gray-600">
+    <!-- Email -->
+    <a href="mailto:yusufabdulsobur@example.com" class="hover:text-blue-600 transition" aria-label="Email">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 8.25l-9.75 6-9.75-6M3.75 6h16.5A2.25 2.25 0 0122.5 8.25v7.5a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 15.75v-7.5A2.25 2.25 0 013.75 6z" />
+      </svg>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://linkedin.com/in/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition" aria-label="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+        <path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.33h4.54v13.92H.22V8.33zm7.63 0h4.35v1.9h.06c.61-1.15 2.09-2.37 4.3-2.37 4.6 0 5.45 3.03 5.45 6.97v8.42h-4.53v-7.47c0-1.78-.03-4.07-2.48-4.07-2.49 0-2.87 1.94-2.87 3.94v7.6H7.85V8.33z"/>
+      </svg>
+    </a>
+
+    <!-- X (Twitter) -->
+    <a href="https://x.com/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition" aria-label="Twitter/X">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+        <path d="M18.244 2.25h3.308l-7.227 8.26L22 21.75h-5.96l-4.662-6.087L6.06 21.75H2.75l7.73-8.84L2.5 2.25h6.09l4.204 5.615L18.244 2.25zm-1.159 17.03h1.833L7.052 4.63H5.083l12.002 14.65z"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-6 bg-gray-100 text-center text-gray-600 text-sm">
+  © <span id="year"></span> Yusuf Abdulsobur Olayiwola. All rights reserved.
+</footer>
+
+<script>
+   // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+
+  // Automatically update footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const carousel = document.getElementById("carousel");
+  const slides = carousel.children;
+  const totalSlides = slides.length;
+  let index = 0;
+
+  document.getElementById("next").addEventListener("click", () => {
+    index = (index + 1) % totalSlides;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  });
+
+  document.getElementById("prev").addEventListener("click", () => {
+    index = (index - 1 + totalSlides) % totalSlides;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  });
+</script>
+
+
+
+</main>
+
+</body>
+</html>
