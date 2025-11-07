@@ -4,7 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
-       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Fade-in animation for scroll reveal */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Button hover animations */
+      .btn-hover {
+        transition: all 0.3s ease;
+      }
+
+      .btn-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-hover:active {
+        transform: translateY(0);
+      }
+
+      /* Icon hover animations */
+      .icon-hover {
+        transition: all 0.3s ease;
+      }
+
+      .icon-hover:hover {
+        transform: scale(1.2) rotate(5deg);
+      }
+
+      /* Card hover animation */
+      .card-float {
+        transition: all 0.3s ease;
+      }
+      
+      .card-float:hover {
+        transform: translateY(-8px);
+      }
+
+      /* Floating animation for hero image */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
 </head>
 <body>
 <header class="flex justify-between items-center p-5 bg-gray-100 relative">
@@ -26,7 +87,7 @@
       <li><a href="#projects" class="hover:text-blue-600 transition">Projects</a></li>
       <li><a href="#contact" class="hover:text-blue-600 transition">Contact</a></li>
     </ul>
-    <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="mt-4 md:mt-0 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+    <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="mt-4 md:mt-0 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition btn-hover">
       Resume
     </button>
   </nav>
@@ -41,27 +102,37 @@
       Welcome to My Portfolio
     </h2>
     <p class="mb-8 text-gray-600 text-base md:text-lg leading-relaxed">
-      Hi! I'm Yusuf Abdulsobur Olayiwola, a passionate developer specializing in 
-      building web applications. Explore my projects and feel free to reach out!
+      Hi! I'm Yusuf Abdulsobur Olayiwola — 
+      a Product Manager who turns customer insights into products people love and businesses grow.
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-      <button class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+      <a href="#projects" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition btn-hover">
         View My Work
-      </button>
-      <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+      </a>
+      <button onclick="window.open('./assets/Yusuf Abdulsobur Olayiwola Product management.pdf', '_blank')" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition btn-hover">
         Download Resume
       </button>
     </div>
   </div>
 
   <!-- Image -->
-  <div class="md:w-1/2 flex justify-center">
-    <img src="./assets/profile-avatar.png" alt="Hero Image" class="w-64 md:w-80 h-auto rounded-lg shadow-lg">
+ <div class="md:w-1/2 flex justify-center">
+  <div class="floating w-64 md:w-80">
+    <lottie-player
+      src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json"
+      background="transparent"
+      speed="1"
+      style="width: 100%; height: auto;"
+      loop
+      autoplay
+      mode="normal">
+    </lottie-player>
   </div>
+</div>
 </section>
 
 <!-- About Section -->
-<section id="about" class="flex flex-col items-center justify-center min-h-screen px-6 md:px-16 bg-gray-50 text-center">
+<section id="about" class="flex flex-col items-center justify-center min-h-screen px-6 md:px-16 bg-gray-50 text-center fade-in">
   <div class="max-w-3xl">
     <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
       About Me
@@ -69,9 +140,9 @@
     <p class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
      I am a Product Manager passionate about creating user-centered digital solutions that deliver both functional excellence and strategic value. With a strong foundation in user research, design thinking, and data-informed decision-making,
       I help bridge the gap between business objectives and customer needs. My approach emphasizes collaboration, clarity, and continuous improvement, ensuring every product iteration aligns with both user expectations and organizational goals. </p>
-    <button class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+    <!-- <button class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition btn-hover">
       Learn More
-    </button>
+    </button> -->
   </div>
 </section>
 
@@ -79,27 +150,57 @@
  
 
 <!-- Core Strengths Section -->
-<section id="strengths" class="min-h-[60vh] px-6 md:px-16 py-20 bg-white text-center">
+<section id="strengths" class="min-h-[60vh] px-6 md:px-16 py-20 bg-white text-center fade-in">
   <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-10">Core Strengths</h2>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
     <!-- Strength 1 -->
-    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg bg-gray-50 card-float">
+      <div class="w-16 h-16 mx-auto mb-4">
+        <lottie-player
+          src="https://assets9.lottiefiles.com/packages/lf20_qmfs6c3i.json"
+          background="transparent"
+          speed="1"
+          style="width: 100%; height: 100%;"
+          loop
+          autoplay>
+        </lottie-player>
+      </div>
       <h3 class="text-xl font-semibold mb-3 text-gray-800">User-Centered Product Development</h3>
       <p class="text-gray-600 text-base leading-relaxed">
       Skilled in understanding user behavior and translating insights into intuitive product experiences.       </p>
     </div>
 
     <!-- Strength 2 -->
-    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg bg-gray-50 card-float">
+      <div class="w-16 h-16 mx-auto mb-4">
+        <lottie-player
+          src="https://assets10.lottiefiles.com/packages/lf20_tll0j4bb.json"
+          background="transparent"
+          speed="1"
+          style="width: 100%; height: 100%;"
+          loop
+          autoplay>
+        </lottie-player>
+      </div>
       <h3 class="text-xl font-semibold mb-3 text-gray-800">Strategic Planning and Execution</h3>
       <p class="text-gray-600 text-base leading-relaxed">
       Adept at defining clear product goals, prioritizing features, and managing delivery timelines.      </p>
     </div>
 
     <!-- Strength 3 -->
-    <div class="p-6 rounded-lg shadow-md hover:shadow-lg transition bg-gray-50">
-      <h3 class="text-xl font-semibold mb-3 text-white-800">Cross-Functional Collaboration</h3>
+    <div class="p-6 rounded-lg shadow-md hover:shadow-lg bg-gray-50 card-float">
+      <div class="w-16 h-16 mx-auto mb-4">
+        <lottie-player
+          src="https://assets1.lottiefiles.com/packages/lf20_w98qte06.json"
+          background="transparent"
+          speed="1"
+          style="width: 100%; height: 100%;"
+          loop
+          autoplay>
+        </lottie-player>
+      </div>
+      <h3 class="text-xl font-semibold mb-3 text-gray-800">Cross-Functional Collaboration</h3>
       <p class="text-gray-600 text-base leading-relaxed">
       Experienced in coordinating efforts across design, development, and marketing teams to achieve aligned outcomes.      </p>
     </div>
@@ -108,7 +209,7 @@
 
 
 <!-- Projects Section -->
-<section id="projects" class="min-h-screen px-6 md:px-16 py-20 bg-white">
+<section id="projects" class="min-h-screen px-6 md:px-16 py-20 bg-white fade-in">
   <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
     My Projects
   </h2>
@@ -136,11 +237,11 @@
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
           <a href="https://miro.com/app/board/uXjVJ40zrmE=/?share_link_id=978167317654"
-             class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+             class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition btn-hover">
             View Flow
           </a>
-          <a href="#"
-             class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition">
+          <a href="https://miro.com/app/board/uXjVJ40zrmE=/?share_link_id=978167317654"
+             class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition btn-hover">
             Case Study
           </a>
         </div>
@@ -197,11 +298,11 @@
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
       <a href="https://recipehub.kode.camp/"
-         class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition">
+         class="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition btn-hover">
         View Live
       </a>
-      <a href="#"
-         class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition">
+      <a href="https://recipehub.kode.camp/"
+         class="px-6 py-3 border border-blue-600 text-blue-600 font-medium rounded-md hover:bg-blue-600 hover:text-white transition btn-hover">
         View Details
       </a>
     </div>
@@ -213,29 +314,29 @@
 
 
 <!-- Contact Section -->
-<section id="contact" class="flex flex-col items-center justify-center min-h-[60vh] px-6 md:px-16 py-20 bg-gray-50 text-center">
+<section id="contact" class="flex flex-col items-center justify-center min-h-[60vh] px-6 md:px-16 py-20 bg-gray-50 text-center fade-in">
   <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Get In Touch</h2>
   <p class="text-gray-600 text-base md:text-lg mb-10 max-w-xl">
-    I’d love to connect! Feel free to reach out for collaborations, opportunities, or just to say hi.
+    I'd love to connect! Feel free to reach out for collaborations, opportunities, or just to say hi.
   </p>
 
   <div class="flex gap-8 text-3xl text-gray-600">
     <!-- Email -->
-    <a href="mailto:yusufabdulsobur@example.com" class="hover:text-blue-600 transition" aria-label="Email">
+    <a href="mailto:yusufabdulsobur@example.com" class="hover:text-blue-600 transition icon-hover" aria-label="Email">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 8.25l-9.75 6-9.75-6M3.75 6h16.5A2.25 2.25 0 0122.5 8.25v7.5a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 15.75v-7.5A2.25 2.25 0 013.75 6z" />
       </svg>
     </a>
 
     <!-- LinkedIn -->
-    <a href="https://linkedin.com/in/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition" aria-label="LinkedIn">
+    <a href="https://linkedin.com/in/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition icon-hover" aria-label="LinkedIn">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
         <path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.33h4.54v13.92H.22V8.33zm7.63 0h4.35v1.9h.06c.61-1.15 2.09-2.37 4.3-2.37 4.6 0 5.45 3.03 5.45 6.97v8.42h-4.53v-7.47c0-1.78-.03-4.07-2.48-4.07-2.49 0-2.87 1.94-2.87 3.94v7.6H7.85V8.33z"/>
       </svg>
     </a>
 
     <!-- X (Twitter) -->
-    <a href="https://x.com/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition" aria-label="Twitter/X">
+    <a href="https://x.com/yusufabdulsobur" target="_blank" class="hover:text-blue-600 transition icon-hover" aria-label="Twitter/X">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
         <path d="M18.244 2.25h3.308l-7.227 8.26L22 21.75h-5.96l-4.662-6.087L6.06 21.75H2.75l7.73-8.84L2.5 2.25h6.09l4.204 5.615L18.244 2.25zm-1.159 17.03h1.833L7.052 4.63H5.083l12.002 14.65z"/>
       </svg>
@@ -260,6 +361,7 @@
   // Automatically update footer year
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Carousel functionality
   const carousel = document.getElementById("carousel");
   const slides = carousel.children;
   const totalSlides = slides.length;
@@ -274,11 +376,27 @@
     index = (index - 1 + totalSlides) % totalSlides;
     carousel.style.transform = `translateX(-${index * 100}%)`;
   });
+
+  // Scroll reveal animation
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  // Observe all fade-in elements
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
 </script>
 
-
-
 </main>
-
 </body>
 </html>
